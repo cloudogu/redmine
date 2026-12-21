@@ -1,4 +1,4 @@
-FROM registry.cloudogu.com/official/base:3.24.4-1
+FROM registry.cloudogu.com/official/base:3.25.1-1
 
 LABEL NAME="official/redmine" \
    VERSION="7.0.0-6" \
