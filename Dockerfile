@@ -1,7 +1,7 @@
 FROM registry.cloudogu.com/official/base:3.25.1-1
 
 LABEL NAME="official/redmine" \
-   VERSION="7.0.0-6" \
+   VERSION="7.0.4-0" \
    maintainer="hello@cloudogu.com"
 
 ENV USER=redmine \
@@ -15,8 +15,8 @@ ENV USER=redmine \
     RUBYCASVERSION=2.4.0 \
     RUBYCAS_TARGZ_SHA256=1fb29cf6a2331dc91b7cdca3d9b231866a4cfc36c4c5f03cedd89c74cc5aae05 \
     # Redmine version
-    REDMINE_VERSION=7.0.0 \
-    REDMINE_TARGZ_SHA256=857e9f8860c31e4c531389e5d93eea26488dba69830484a3b0aa904be615e90a \
+    REDMINE_VERSION=7.0.4 \
+    REDMINE_TARGZ_SHA256=0dbe5ecee80f68df2719e4c46f8cc956000c158ef609e56cde408eddeee533a5 \
     REDMINE_PATH="/usr/share/webapps/redmine" \
     # Rest-API-Plugin version
     EXTENDED_REST_API_PLUGIN_VERSION=1.2.0 \
