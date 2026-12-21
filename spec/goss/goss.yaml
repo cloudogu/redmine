@@ -65,7 +65,7 @@ package:
     installed: true
   libffi:
     installed: true
-  postgresql16-client:
+  postgresql19-client:
     installed: true
   ruby:
     installed: true
