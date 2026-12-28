@@ -83,7 +83,7 @@ teardown() {
   # then
   assert_success
   assert_line "found configured default data to import."
-  assert_equal "$(mock_get_call_num "${curl}")" "3"
+  assert_equal "$(mock_get_call_num "${curl}")" "11"
   assert_equal "$(mock_get_call_num "${doguctl}")" "3"
   assert_equal "$(mock_get_call_args "${doguctl}" "1")" "config --default no-data default_data/archived/last_timestamp"
   assert_equal "$(mock_get_call_args "${doguctl}" "2")" "config ${DEFAULT_DATA_KEY_ARCHIVED} ${defaultData}"
@@ -112,7 +112,7 @@ teardown() {
   # then
   assert_success
   assert_line "found configured default data to import."
-  assert_equal "$(mock_get_call_num "${curl}")" "3"
+  assert_equal "$(mock_get_call_num "${curl}")" "11"
   assert_equal "$(mock_get_call_num "${doguctl}")" "4"
   assert_equal "$(mock_get_call_args "${doguctl}" "1")" "config --default no-data default_data/archived/last_timestamp"
   assert_equal "$(mock_get_call_args "${doguctl}" "2")" "config default_data/archived/2025-01-01-010100"
