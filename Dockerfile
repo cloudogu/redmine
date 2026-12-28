@@ -1,7 +1,7 @@
-FROM registry.cloudogu.com/official/base:3.24.4-1
+FROM registry.cloudogu.com/official/base:3.25.1-1
 
 LABEL NAME="official/redmine" \
-   VERSION="7.0.0-6" \
+   VERSION="7.0.4-0" \
    maintainer="hello@cloudogu.com"
 
 ENV USER=redmine \
@@ -12,27 +12,27 @@ ENV USER=redmine \
     RAILS_RELATIVE_URL_ROOT=/redmine \
     STARTUP_DIR=/ \
     # Rubycas-client version
-    RUBYCASVERSION=2.4.0 \
-    RUBYCAS_TARGZ_SHA256=1fb29cf6a2331dc91b7cdca3d9b231866a4cfc36c4c5f03cedd89c74cc5aae05 \
+    RUBYCASVERSION=2.4.1 \
+    RUBYCAS_TARGZ_SHA256=e513d5dadba400aa828e2dadfb50880ffc3cfa89f29a70a666894aac87234fa9 \
     # Redmine version
-    REDMINE_VERSION=7.0.0 \
-    REDMINE_TARGZ_SHA256=857e9f8860c31e4c531389e5d93eea26488dba69830484a3b0aa904be615e90a \
+    REDMINE_VERSION=7.0.4 \
+    REDMINE_TARGZ_SHA256=0dbe5ecee80f68df2719e4c46f8cc956000c158ef609e56cde408eddeee533a5 \
     REDMINE_PATH="/usr/share/webapps/redmine" \
     # Rest-API-Plugin version
     EXTENDED_REST_API_PLUGIN_VERSION=1.2.0 \
     EXTENDED_REST_API_TARGZ_SHA256=9af32d40e990cf7c3cf83295e664e160c9edb58de49fb254bf2533b57d438127 \
     EXTENDED_REST_API_PLUGIN_PATH="/usr/share/webapps/redmine/defaultPlugins/redmine_extended_rest_api" \
     # Activerecord session plugin version
-    ACTIVERECORD_SESSION_STORE_PLUGIN_VERSION=0.3.0 \
-    ACTIVERECORD_TARGZ_SHA256=c3b6c4aeed4cc52221f9422d77add2857a70a9081a35c7c9232eeacdef9cdfc3 \
+    ACTIVERECORD_SESSION_STORE_PLUGIN_VERSION=0.4.0 \
+    ACTIVERECORD_TARGZ_SHA256=f1760ddfd452867fe5afc71d50611ff91e0882ce992d17d48a36253c01a0afba \
     ACTIVERECORD_SESSION_STORE_PLUGIN_PATH="/usr/share/webapps/redmine/defaultPlugins/redmine_activerecord_session_store" \
     # CAS-Plugin version
-    CAS_PLUGIN_VERSION=2.2.0 \
-    CAS_PLUGIN_TARGZ_SHA256=06d815702ddf13f9121e78e64f2e201d0b2a955244b40b00af9f2dd9041ed02c \
+    CAS_PLUGIN_VERSION=2.3.0 \
+    CAS_PLUGIN_TARGZ_SHA256=99fd52ed5cfa1ba6550ca64cfc81ad9ca3032719e1be48f59e876da2cd4aecd3 \
     CAS_PLUGIN_PATH="/usr/share/webapps/redmine/defaultPlugins/redmine_cas" \
     # Cloudogu theme version
-    CLOUDOGU_THEME_VERSION=1.7.1-1 \
-    THEME_TARGZ_SHA256=671f1fe13a2164c92f289343cf2b1a2143abf5047c1289ea9745c48b0474798a \
+    CLOUDOGU_THEME_VERSION=1.7.2-3 \
+    THEME_TARGZ_SHA256=60fe6ddaffa17412e71abd442be9d846eecf6a5716b3dbda922e161abeb48e66 \
     CLOUDOGU_THEME_PATH="/usr/share/webapps/redmine/public/themes/Cloudogu" \
     # Cloudogu patches plugin
     CLOUDOGU_PATCHES_PLUGIN_VERSION=0.0.12  \
@@ -99,7 +99,7 @@ RUN set -eux -o pipefail \
  && adduser -S -h "${WORKDIR}" -G "${USER}" -u 1000 -s /bin/bash "${USER}" \
  # install runtime packages \
  && apk --no-cache add --virtual /.run-deps \
-   postgresql16-client \
+   postgresql19-client \
    imagemagick \
    tzdata \
    ruby \
